@@ -1,0 +1,339 @@
+/* public/assets/css/custom.css - Custom Premium Dark Mode & Glassmorphic Styling for GovMind AI */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;600;700;800&display=swap');
+
+:root {
+    --bg-primary: #0a0b10;
+    --bg-secondary: #12131a;
+    --glass-bg: rgba(20, 21, 33, 0.7);
+    --glass-border: rgba(255, 255, 255, 0.06);
+    --glass-shadow: rgba(0, 0, 0, 0.3);
+    
+    --color-primary: #8b5cf6; /* Violet */
+    --color-secondary: #06b6d4; /* Teal */
+    --color-accent: #f43f5e; /* Rose */
+    
+    --text-primary: #f3f4f6;
+    --text-muted: #9ca3af;
+    
+    --font-outfit: 'Outfit', sans-serif;
+    --font-inter: 'Inter', sans-serif;
+}
+
+body {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    font-family: var(--font-inter);
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* Background glowing blobs */
+body::before {
+    content: '';
+    position: absolute;
+    width: 350px;
+    height: 350px;
+    background: radial-gradient(circle, rgba(139, 92, 246, 0.15) 0%, rgba(0,0,0,0) 70%);
+    top: 10%;
+    left: -100px;
+    z-index: -1;
+    pointer-events: none;
+}
+
+body::after {
+    content: '';
+    position: absolute;
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, rgba(6, 182, 212, 0.12) 0%, rgba(0,0,0,0) 70%);
+    bottom: 10%;
+    right: -100px;
+    z-index: -1;
+    pointer-events: none;
+}
+
+/* Typography */
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-outfit);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+}
+
+.gradient-text {
+    background: linear-gradient(135deg, var(--color-secondary) 0%, var(--color-primary) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* Glassmorphism Classes */
+.glass-panel {
+    background: var(--glass-bg);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--glass-border);
+    box-shadow: 0 8px 32px 0 var(--glass-shadow);
+    border-radius: 16px;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.glass-panel:hover {
+    border-color: rgba(255, 255, 255, 0.12);
+}
+
+/* Navigation */
+.navbar-custom {
+    background: rgba(10, 11, 16, 0.8) !important;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--glass-border);
+    padding: 1rem 1.5rem;
+}
+
+.navbar-brand-text {
+    font-family: var(--font-outfit);
+    font-weight: 800;
+    font-size: 1.5rem;
+    letter-spacing: -0.03em;
+}
+
+.nav-link-custom {
+    color: var(--text-muted) !important;
+    font-weight: 500;
+    transition: color 0.2s ease;
+    padding: 0.5rem 1rem !important;
+    border-radius: 8px;
+}
+
+.nav-link-custom:hover, .nav-link-custom.active {
+    color: var(--text-primary) !important;
+    background: rgba(255, 255, 255, 0.05);
+}
+
+/* API Key Bar style */
+.api-key-badge {
+    background: rgba(6, 182, 212, 0.1);
+    border: 1px solid rgba(6, 182, 212, 0.2);
+    color: var(--color-secondary);
+    padding: 0.35rem 0.75rem;
+    font-size: 0.85rem;
+    border-radius: 20px;
+}
+
+.api-key-missing {
+    background: rgba(244, 63, 94, 0.1);
+    border: 1px solid rgba(244, 63, 94, 0.2);
+    color: var(--color-accent);
+    padding: 0.35rem 0.75rem;
+    font-size: 0.85rem;
+    border-radius: 20px;
+}
+
+/* Chat Interface Styling */
+.chat-container {
+    height: calc(100vh - 190px);
+    display: flex;
+    flex-direction: column;
+}
+
+.chat-history {
+    flex-grow: 1;
+    overflow-y: auto;
+    padding: 1.25rem;
+}
+
+.chat-history::-webkit-scrollbar {
+    width: 6px;
+}
+
+.chat-history::-webkit-scrollbar-thumb {
+    background-color: rgba(255, 255, 255, 0.1);
+    border-radius: 3px;
+}
+
+.message-bubble {
+    max-width: 80%;
+    margin-bottom: 1.25rem;
+    padding: 0.9rem 1.25rem;
+    border-radius: 16px;
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+
+.message-user {
+    background: linear-gradient(135deg, rgba(139, 92, 246, 0.2) 0%, rgba(139, 92, 246, 0.1) 100%);
+    border: 1px solid rgba(139, 92, 246, 0.25);
+    margin-left: auto;
+    border-bottom-right-radius: 4px;
+}
+
+.message-agent {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--glass-border);
+    margin-right: auto;
+    border-bottom-left-radius: 4px;
+}
+
+.chat-input-area {
+    border-top: 1px solid var(--glass-border);
+    padding: 1rem;
+}
+
+.chat-input {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--glass-border);
+    color: var(--text-primary);
+    border-radius: 12px;
+    padding: 0.75rem 1.25rem;
+    transition: all 0.2s ease;
+}
+
+.chat-input:focus {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.2);
+    color: var(--text-primary);
+}
+
+/* User Profile Badge Widgets */
+.profile-stat-box {
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid var(--glass-border);
+    border-radius: 12px;
+    padding: 0.75rem 1rem;
+    margin-bottom: 0.75rem;
+}
+
+.profile-stat-label {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.profile-stat-value {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+/* Buttons with glowing effect */
+.btn-gradient {
+    background: linear-gradient(135deg, var(--color-secondary) 0%, var(--color-primary) 100%);
+    border: none;
+    color: white;
+    font-weight: 600;
+    border-radius: 10px;
+    padding: 0.6rem 1.2rem;
+    transition: all 0.2s ease;
+}
+
+.btn-gradient:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(139, 92, 246, 0.35);
+    color: white;
+}
+
+/* Matching Indicator badge */
+.badge-match-high {
+    background: rgba(6, 182, 212, 0.15);
+    border: 1px solid rgba(6, 182, 212, 0.3);
+    color: var(--color-secondary);
+    font-weight: 600;
+}
+
+.badge-match-medium {
+    background: rgba(139, 92, 246, 0.15);
+    border: 1px solid rgba(139, 92, 246, 0.3);
+    color: #a78bfa;
+    font-weight: 600;
+}
+
+.badge-match-low {
+    background: rgba(244, 63, 94, 0.15);
+    border: 1px solid rgba(244, 63, 94, 0.3);
+    color: var(--color-accent);
+    font-weight: 600;
+}
+
+/* Cards grids */
+.scheme-card {
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.scheme-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.4);
+    border-color: rgba(6, 182, 212, 0.25);
+}
+
+/* Progress bar customization */
+.progress-custom {
+    background: rgba(255, 255, 255, 0.05);
+    height: 8px;
+    border-radius: 4px;
+}
+
+.progress-bar-custom {
+    background: linear-gradient(90deg, var(--color-secondary) 0%, var(--color-primary) 100%);
+    border-radius: 4px;
+}
+
+/* --- High Contrast Readability Overrides --- */
+
+/* Force Bootstrap text-muted utility to be a bright, readable gray on dark glass backgrounds */
+.text-muted {
+    color: #b2bac2 !important;
+}
+
+.text-secondary {
+    color: #b2bac2 !important;
+}
+
+/* Ensure labels and icons have sufficient contrast */
+.form-label, .input-group-text {
+    color: #e2e8f0 !important;
+}
+
+/* Select dropdown text fix to prevent browser defaults from turning options dark/invisible */
+select.chat-input {
+    color: #f3f4f6 !important;
+    background-color: rgba(24, 25, 38, 0.85) !important;
+}
+
+select.chat-input option {
+    background-color: #12131a !important;
+    color: #f3f4f6 !important;
+}
+
+/* Inputs & placeholders */
+.form-control.chat-input,
+.form-select.chat-input {
+    background-color: rgba(255, 255, 255, 0.04) !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    color: #f3f4f6 !important;
+}
+
+.form-control.chat-input::placeholder {
+    color: #718096 !important;
+}
+
+.form-control.chat-input:focus,
+.form-select.chat-input:focus {
+    background-color: rgba(255, 255, 255, 0.08) !important;
+    border-color: var(--color-secondary) !important;
+    box-shadow: 0 0 0 3px rgba(6, 182, 212, 0.25) !important;
+    color: #f3f4f6 !important;
+}
+
+/* Card details readability improvements */
+.scheme-card .text-muted.small {
+    color: #cbd5e1 !important;
+}
+
+.scheme-card .row.text-muted.small {
+    color: #cbd5e1 !important;
+}
+

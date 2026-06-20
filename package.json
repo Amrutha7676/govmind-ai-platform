@@ -1,0 +1,14 @@
+{
+  "name": "govmind-ai-platform",
+  "version": "1.0.0",
+  "description": "GovMind AI — Autonomous Government Opportunity Intelligence Platform Prototype",
+  "main": "index.html",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "vite": "^5.2.0"
+  }
+}

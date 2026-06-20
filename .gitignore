@@ -1,0 +1,26 @@
+# GovMind AI - Git Ignore Config
+
+# Dependency directories
+node_modules/
+vendor/
+
+# Local configuration & environment secrets
+.env
+.env.*
+config/db_pass.txt
+*.log
+
+# IDE and Editor configs
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.swp
+
+# OS generated files
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+.DS_Store
